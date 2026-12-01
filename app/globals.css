@@ -1,49 +1,51 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* Design Shelf / Charcoal & Warm Terracotta Theme */
+/* Design Shelf / Studio Graphite & Aged Brass Theme */
 :root, [data-theme="dark"] {
-  --bg: #141312;
-  --surface: #1C1A18;
-  --surface-hover: #272421;
-  --surface-card: #1C1A18;
-  --surface-card-hover: #272421;
-  --ink: #F3EFEA;
-  --muted: #9C948A;
-  --muted-light: #6B655E;
-  --line: #2E2A26;
-  --line-light: #3A3530;
-  --accent: #E86F52;
-  --accent-hover: #D45A3E;
-  --accent-light: rgba(232, 111, 82, 0.12);
-  --accent-gradient: linear-gradient(135deg, #E86F52 0%, #F59379 100%);
-  --badge-new-bg: rgba(92, 184, 138, 0.14);
-  --badge-new-text: #5CB88A;
-  --badge-feat-bg: rgba(229, 169, 60, 0.14);
-  --badge-feat-text: #E5A93C;
+  --bg: #121212;               /* Deep Matte Graphite */
+  --surface: #161616;          /* Stepped Graphite sidebar */
+  --surface-card: #191919;     /* Card Surface */
+  --surface-hover: #1F1F1F;     /* Elevated Hover */
+  --surface-card-hover: #1F1F1F;
+  --ink: #EFECE6;              /* Unbleached Cotton */
+  --ink-active: #121212;       /* Text on active pill */
+  --muted: #A39E93;            /* Warm Stone */
+  --muted-light: #6E6A63;      /* Muted Slate */
+  --line: #262626;             /* Subtle Hairline */
+  --line-light: #323232;       /* Control Border */
+  --accent: #C88A3B;           /* Aged Brass */
+  --accent-hover: #B3782E;
+  --accent-light: rgba(200, 138, 59, 0.14);
+  --accent-gradient: linear-gradient(135deg, #C88A3B 0%, #E2A657 100%);
+  --badge-new-bg: rgba(107, 148, 122, 0.14);
+  --badge-new-text: #7EB08F;
+  --badge-feat-bg: rgba(200, 138, 59, 0.14);
+  --badge-feat-text: #D99B4E;
   --sidebar-w: 260px;
   --navbar-h: 70px;
   --card-radius: 14px;
 }
 
 [data-theme="light"] {
-  --bg: #F7F5F0;
-  --surface: #FFFFFF;
-  --surface-hover: #EDE9E0;
-  --surface-card: #FFFFFF;
-  --surface-card-hover: #EDE9E0;
-  --ink: #181715;
-  --muted: #6B655E;
-  --muted-light: #9C948A;
-  --line: #E2DDD3;
-  --line-light: #D5CFC3;
-  --accent: #D95338;
-  --accent-hover: #C24228;
-  --accent-light: rgba(217, 83, 56, 0.08);
-  --accent-gradient: linear-gradient(135deg, #D95338 0%, #E8715B 100%);
-  --badge-new-bg: #E2F5EB;
-  --badge-new-text: #1E6F47;
-  --badge-feat-bg: #FDF3D7;
-  --badge-feat-text: #9A6700;
+  --bg: #F6F4EF;               /* Studio Paper */
+  --surface: #F0EDE6;          /* Laid Paper sidebar */
+  --surface-card: #FFFFFF;     /* Card Sheet */
+  --surface-hover: #FCFBF8;    /* Paper Lift hover */
+  --surface-card-hover: #FCFBF8;
+  --ink: #1C1B18;              /* Carbon Ink */
+  --ink-active: #F6F4EF;       /* Text on active pill */
+  --muted: #5C574F;            /* Editorial Gray */
+  --muted-light: #857F75;      /* Muted Stone */
+  --line: #E3DFD5;             /* Rule Line */
+  --line-light: #D5D0C4;       /* Control Line */
+  --accent: #9A5B13;           /* Burnished Bronze */
+  --accent-hover: #804A0E;
+  --accent-light: rgba(154, 91, 19, 0.08);
+  --accent-gradient: linear-gradient(135deg, #9A5B13 0%, #B87322 100%);
+  --badge-new-bg: #E7F1EA;
+  --badge-new-text: #27633E;
+  --badge-feat-bg: #F9EFE0;
+  --badge-feat-text: #8F530E;
 }
 
 * {
@@ -304,8 +306,8 @@ button, input, select, textarea {
   width: 100%;
   padding: 9px 40px;
   border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg);
+  border: 1px solid var(--line-light);
+  background: var(--surface-card);
   color: var(--ink);
   font-size: 13.5px;
   outline: none;
@@ -521,7 +523,7 @@ button, input, select, textarea {
 
 .tab-chip.active {
   background: var(--ink);
-  color: var(--bg);
+  color: var(--ink-active);
   border-color: var(--ink);
   font-weight: 600;
 }
