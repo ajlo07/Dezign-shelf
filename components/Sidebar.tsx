@@ -25,6 +25,8 @@ import {
   Grid,
 } from "lucide-react";
 
+import Logo from "./Logo";
+
 const ICON_MAP: Record<string, React.ElementType> = {
   Sparkles,
   Wand2,
@@ -63,14 +65,7 @@ export default function Sidebar() {
       <div className="sidebar-top">
         <Link href="/" className="brand" onClick={() => setSelectedCategory("all")}>
           <div className="brand-logo">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/web_icon.png"
-              alt="Dezign Shelf"
-              className="brand-icon-img"
-              width={38}
-              height={38}
-            />
+            <Logo size={38} />
           </div>
           <div className="brand-text">
             <span className="brand-title">Dezign Shelf</span>

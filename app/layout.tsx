@@ -10,11 +10,9 @@ export const metadata: Metadata = {
     "1,500+ handpicked design resources, AI tools, motion templates, fonts, icons, color palettes, mockups & Figma kits. Live auto-updated daily.",
   icons: {
     icon: [
-      { url: "/web_icon.png", type: "image/png" },
-      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
-      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/web_icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
   },
   manifest: "/site.webmanifest",
 };

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "./Logo";
 import { Sparkles, Heart, Compass, ShieldCheck, Mail, Globe, Layers, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
@@ -11,14 +12,7 @@ export default function Footer() {
         {/* Column 1: Brand Info */}
         <div className="footer-col footer-col-brand">
           <Link href="/" className="footer-brand">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/web_icon.png"
-              alt="Dezign Shelf"
-              className="footer-brand-logo"
-              width={32}
-              height={32}
-            />
+            <Logo size={32} />
             <span className="footer-brand-name">Dezign Shelf</span>
           </Link>
           <p className="footer-brand-desc">
