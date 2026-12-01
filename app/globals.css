@@ -518,16 +518,17 @@ button, input, select, textarea {
 /* Category Filter Tabs Bar */
 .filter-tabs-container {
   margin-bottom: 24px;
+  margin-top: -8px;
+  padding: 8px 4px 10px 4px;
   overflow-x: auto;
-  padding-bottom: 6px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .filter-tabs-container::-webkit-scrollbar {
-  height: 4px;
-}
-.filter-tabs-container::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 4px;
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .filter-tabs {
