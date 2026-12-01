@@ -26,17 +26,6 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
 
   const sourceItems = items || allResources;
 
-  // Sync category with URL search param on initial mount for Explore page
-  React.useEffect(() => {
-    if (typeof window !== "undefined" && !categorySlug) {
-      const params = new URLSearchParams(window.location.search);
-      const catParam = params.get("category");
-      if (catParam) {
-        setSelectedCategory(catParam);
-      }
-    }
-  }, [categorySlug, setSelectedCategory]);
-
   const handleCategoryClick = (slug: string) => {
     setSelectedCategory(slug);
     if (typeof window !== "undefined" && !categorySlug) {
@@ -47,7 +36,7 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
 
   // Filter and sort items dynamically
   const filteredItems = useMemo(() => {
-    let result = [...sourceItems];
+    let result = sourceItems;
 
     // Filter by active category if not "all"
     const activeCat = categorySlug || (selectedCategory !== "all" ? selectedCategory : null);
@@ -65,18 +54,18 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
         (r) =>
           r.name.toLowerCase().includes(q) ||
           r.description.toLowerCase().includes(q) ||
-          r.category.toLowerCase().includes(q) ||
+          (r.category && r.category.toLowerCase().includes(q)) ||
           (r.tags && r.tags.some((t) => t.toLowerCase().includes(q)))
       );
     }
 
     // Sort items
     if (sortBy === "featured") {
-      result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      result = [...result].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     } else if (sortBy === "newest") {
-      result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      result = [...result].sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
     } else if (sortBy === "name") {
-      result.sort((a, b) => a.name.localeCompare(b.name));
+      result = [...result].sort((a, b) => a.name.localeCompare(b.name));
     }
 
     return result;
@@ -89,7 +78,7 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
         <div className="filter-tabs-container">
           <div className="filter-tabs">
             <button
-              className={`tab-chip ${selectedCategory === "all" ? "active" : ""}`}
+              className={`tab-chip ${selectedCategory.toLowerCase() === "all" ? "active" : ""}`}
               onClick={() => handleCategoryClick("all")}
             >
               All Resources ({allResources.length})
@@ -154,6 +143,9 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
             onClick={() => {
               setSearchQuery("");
               setSelectedCategory("all");
+              if (typeof window !== "undefined") {
+                window.history.replaceState(null, "", window.location.pathname);
+              }
             }}
           >
             Clear Filters

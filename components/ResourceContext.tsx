@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
 import { Resource, initialResources } from "@/data/resources";
 
 interface ResourceContextType {
@@ -84,6 +84,15 @@ export const ResourceProvider = ({ children }: { children: React.ReactNode }) =>
       console.error(e);
     }
 
+    // Read initial category param from URL on client mount
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get("category");
+      if (catParam) {
+        setSelectedCategory(catParam);
+      }
+    }
+
     // Trigger initial live sync
     fetchLiveTools(false);
 
@@ -95,7 +104,7 @@ export const ResourceProvider = ({ children }: { children: React.ReactNode }) =>
     return () => clearInterval(interval);
   }, [fetchLiveTools]);
 
-  const toggleBookmark = (id: string) => {
+  const toggleBookmark = useCallback((id: string) => {
     setBookmarks((prev) => {
       const updated = prev.includes(id) ? prev.filter((bId) => bId !== id) : [...prev, id];
       try {
@@ -105,32 +114,50 @@ export const ResourceProvider = ({ children }: { children: React.ReactNode }) =>
       }
       return updated;
     });
-  };
+  }, []);
 
-  const isBookmarked = (id: string) => bookmarks.includes(id);
+  const isBookmarked = useCallback((id: string) => bookmarks.includes(id), [bookmarks]);
 
-  const clearToast = () => setNewToolsToast(null);
+  const clearToast = useCallback(() => setNewToolsToast(null), []);
+
+  const handleTriggerLiveSync = useCallback(() => fetchLiveTools(true), [fetchLiveTools]);
+
+  const contextValue = useMemo(
+    () => ({
+      resources,
+      bookmarks,
+      toggleBookmark,
+      isBookmarked,
+      searchQuery,
+      setSearchQuery,
+      selectedCategory,
+      setSelectedCategory,
+      sortBy,
+      setSortBy,
+      isSyncing,
+      lastSyncedAt,
+      newToolsToast,
+      clearToast,
+      triggerLiveSync: handleTriggerLiveSync,
+    }),
+    [
+      resources,
+      bookmarks,
+      toggleBookmark,
+      isBookmarked,
+      searchQuery,
+      selectedCategory,
+      sortBy,
+      isSyncing,
+      lastSyncedAt,
+      newToolsToast,
+      clearToast,
+      handleTriggerLiveSync,
+    ]
+  );
 
   return (
-    <ResourceContext.Provider
-      value={{
-        resources,
-        bookmarks,
-        toggleBookmark,
-        isBookmarked,
-        searchQuery,
-        setSearchQuery,
-        selectedCategory,
-        setSelectedCategory,
-        sortBy,
-        setSortBy,
-        isSyncing,
-        lastSyncedAt,
-        newToolsToast,
-        clearToast,
-        triggerLiveSync: () => fetchLiveTools(true),
-      }}
-    >
+    <ResourceContext.Provider value={contextValue}>
       {children}
     </ResourceContext.Provider>
   );
