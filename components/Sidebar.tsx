@@ -50,16 +50,18 @@ const LINKEDIN_URL =
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const { resources, bookmarks } = useResourceContext();
+  const { resources, bookmarks, selectedCategory, setSelectedCategory } = useResourceContext();
 
   const getCategoryCount = (slug: string) => {
-    return resources.filter((r) => r.category === slug).length;
+    return resources.filter(
+      (r) => r.category && r.category.toLowerCase().trim() === slug.toLowerCase().trim()
+    ).length;
   };
 
   return (
     <aside className="sidebar">
       <div className="sidebar-top">
-        <Link href="/" className="brand">
+        <Link href="/" className="brand" onClick={() => setSelectedCategory("all")}>
           <div className="brand-logo">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -81,7 +83,11 @@ export default function Sidebar() {
         <div className="sidebar-section-label">Navigation</div>
         <ul>
           <li>
-            <Link href="/" className={pathname === "/" ? "active" : ""}>
+            <Link
+              href="/"
+              className={pathname === "/" && selectedCategory === "all" ? "active" : ""}
+              onClick={() => setSelectedCategory("all")}
+            >
               <span className="nav-item-left">
                 <Compass size={17} />
                 <span>Explore All</span>
@@ -112,11 +118,17 @@ export default function Sidebar() {
           {categories.map((c) => {
             const IconComponent = ICON_MAP[c.icon] || Grid;
             const count = getCategoryCount(c.slug);
-            const isActive = pathname === `/${c.slug}`;
+            const isActive =
+              pathname === `/${c.slug}` ||
+              (pathname === "/" && selectedCategory.toLowerCase().trim() === c.slug.toLowerCase().trim());
 
             return (
               <li key={c.slug}>
-                <Link href={`/${c.slug}`} className={isActive ? "active" : ""}>
+                <Link
+                  href={`/${c.slug}`}
+                  className={isActive ? "active" : ""}
+                  onClick={() => setSelectedCategory(c.slug)}
+                >
                   <span className="nav-item-left">
                     <IconComponent size={16} />
                     <span>{c.label}</span>

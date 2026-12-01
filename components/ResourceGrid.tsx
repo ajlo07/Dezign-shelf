@@ -26,15 +26,36 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
 
   const sourceItems = items || allResources;
 
+  // Sync category with URL search param on initial mount for Explore page
+  React.useEffect(() => {
+    if (typeof window !== "undefined" && !categorySlug) {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get("category");
+      if (catParam) {
+        setSelectedCategory(catParam);
+      }
+    }
+  }, [categorySlug, setSelectedCategory]);
+
+  const handleCategoryClick = (slug: string) => {
+    setSelectedCategory(slug);
+    if (typeof window !== "undefined" && !categorySlug) {
+      const url = slug === "all" ? window.location.pathname : `${window.location.pathname}?category=${slug}`;
+      window.history.replaceState(null, "", url);
+    }
+  };
+
   // Filter and sort items dynamically
   const filteredItems = useMemo(() => {
     let result = [...sourceItems];
 
     // Filter by active category if not "all"
-    if (categorySlug) {
-      result = result.filter((r) => r.category === categorySlug);
-    } else if (selectedCategory !== "all") {
-      result = result.filter((r) => r.category === selectedCategory);
+    const activeCat = categorySlug || (selectedCategory !== "all" ? selectedCategory : null);
+    if (activeCat) {
+      const targetCat = activeCat.toLowerCase().trim();
+      result = result.filter(
+        (r) => r.category && r.category.toLowerCase().trim() === targetCat
+      );
     }
 
     // Filter by search query
@@ -69,17 +90,20 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
           <div className="filter-tabs">
             <button
               className={`tab-chip ${selectedCategory === "all" ? "active" : ""}`}
-              onClick={() => setSelectedCategory("all")}
+              onClick={() => handleCategoryClick("all")}
             >
               All Resources ({allResources.length})
             </button>
             {categories.map((cat) => {
-              const count = allResources.filter((r) => r.category === cat.slug).length;
+              const count = allResources.filter(
+                (r) => r.category && r.category.toLowerCase().trim() === cat.slug.toLowerCase().trim()
+              ).length;
+              const isSelected = selectedCategory.toLowerCase().trim() === cat.slug.toLowerCase().trim();
               return (
                 <button
                   key={cat.slug}
-                  className={`tab-chip ${selectedCategory === cat.slug ? "active" : ""}`}
-                  onClick={() => setSelectedCategory(cat.slug)}
+                  className={`tab-chip ${isSelected ? "active" : ""}`}
+                  onClick={() => handleCategoryClick(cat.slug)}
                 >
                   {cat.label}
                   <span className="chip-count">{count}</span>
