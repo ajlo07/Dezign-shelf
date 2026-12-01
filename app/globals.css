@@ -595,21 +595,26 @@ button, input, select, textarea {
   background: var(--surface-card);
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   position: relative;
   min-height: 170px;
 }
 
 .card:hover {
   transform: translateY(-3px);
-  border-color: var(--line-light);
+  border-color: var(--accent);
   box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
-  background: var(--surface-card-hover);
+  background: linear-gradient(180deg, var(--surface-card-hover) 0%, var(--accent-light) 100%);
 }
 
 .card-featured {
+  border-color: var(--line);
+  background: var(--surface-card);
+}
+
+.card-featured:hover {
   border-color: var(--accent);
-  background: linear-gradient(180deg, var(--surface-card) 0%, var(--accent-light) 100%);
+  background: linear-gradient(180deg, var(--surface-card-hover) 0%, var(--accent-light) 100%);
 }
 
 .card-top {
