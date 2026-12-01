@@ -11,8 +11,6 @@ import {
   ArrowLeft,
   Globe,
   Clock,
-  Sparkles,
-  HelpCircle,
 } from "lucide-react";
 
 export default function ContactPage() {

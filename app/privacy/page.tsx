@@ -9,7 +9,6 @@ import {
   Cookie,
   ArrowLeft,
   Mail,
-  Sliders,
   DollarSign,
   UserCheck,
 } from "lucide-react";
