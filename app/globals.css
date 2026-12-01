@@ -1,63 +1,69 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* Design Shelf / Midnight Slate & Glacier Blue Theme */
+/* Design Shelf / Glassmorphic Midnight Slate & Glacier Blue Theme */
 :root, [data-theme="dark"] {
   --bg: #10151C;               /* Midnight Slate main canvas */
-  --surface: #161E28;          /* Deep Slate left sidebar */
-  --surface-card: #1C2632;     /* Card surface & search input */
-  --surface-hover: #242F3C;     /* Elevated Slate hover & utility buttons */
-  --surface-card-hover: #242F3C;
+  --surface: rgba(22, 30, 40, 0.7); /* Translucent Deep Slate left sidebar */
+  --surface-card: rgba(28, 38, 50, 0.65); /* Glass card surface */
+  --surface-hover: rgba(36, 47, 60, 0.85); /* Elevated glass hover */
+  --surface-card-hover: rgba(36, 47, 60, 0.85);
   --ink: #F1F5F9;              /* Cloud White primary text */
   --ink-active: #10151C;       /* Text inside active filter pill */
   --muted: #A8B5C3;            /* Silver Mist secondary text & descriptions */
   --muted-light: #788797;      /* Muted Blue Gray counts, tags, shortcuts */
-  --line: #293542;             /* Subtle Divider hairlines & sidebar borders */
-  --line-light: #354454;       /* Control Border card outlines & search bar */
+  --line: rgba(255, 255, 255, 0.08); /* Glass subtle hairline divider */
+  --line-light: rgba(255, 255, 255, 0.12); /* Control border outline */
   --accent: #72B8CE;           /* Glacier Blue category labels & highlights */
   --accent-hover: #5EA8BF;
   --accent-active: #72B8CE;    /* Active filter color */
-  --accent-light: #193440;     /* Selected background */
+  --accent-light: rgba(114, 184, 206, 0.12); /* Selected background glow */
   --accent-gradient: linear-gradient(135deg, #72B8CE 0%, #90D5EB 100%);
-  --badge-new-bg: #1C3428;     /* NEW badge background */
+  --badge-new-bg: rgba(28, 52, 40, 0.8); /* NEW badge glass background */
   --badge-new-text: #8BC9A3;   /* NEW badge text */
-  --badge-feat-bg: #3B2D1C;    /* FEATURED badge background */
+  --badge-feat-bg: rgba(59, 45, 28, 0.8); /* FEATURED badge glass background */
   --badge-feat-text: #E8B66E;  /* FEATURED badge text */
-  --btn-hover: #242F3C;
-  --btn-pressed: #304454;
+  --btn-hover: rgba(36, 47, 60, 0.9);
+  --btn-pressed: rgba(48, 68, 84, 0.9);
   --disabled-text: #566575;
-  --disabled-bg: #1A222C;
+  --disabled-bg: rgba(26, 34, 44, 0.6);
   --focus-outline: #72B8CE;
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.35);
+  --glass-inset-glow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(114, 184, 206, 0.45);
   --sidebar-w: 260px;
   --navbar-h: 70px;
-  --card-radius: 14px;
+  --card-radius: 16px;
 }
 
 [data-theme="light"] {
   --bg: #F5F7FA;               /* Arctic Paper main canvas */
-  --surface: #EDF1F5;          /* Cool Mist left sidebar */
-  --surface-card: #FFFFFF;     /* Pure White cards & search input */
-  --surface-hover: #F8FAFC;    /* Paper Lift hover & utility buttons */
-  --surface-card-hover: #F8FAFC;
+  --surface: rgba(237, 241, 245, 0.8); /* Translucent Cool Mist left sidebar */
+  --surface-card: rgba(255, 255, 255, 0.75); /* Glass Pure White card */
+  --surface-hover: rgba(255, 255, 255, 0.95);
+  --surface-card-hover: rgba(255, 255, 255, 0.95);
   --ink: #18232F;              /* Carbon Slate primary text */
   --ink-active: #FFFFFF;       /* Text inside active filter pill */
   --muted: #536273;            /* Editorial Slate secondary text */
   --muted-light: #8491A0;      /* Muted Steel counts, tags, shortcuts */
-  --line: #DFE6ED;             /* Soft Divider hairlines & sidebar borders */
-  --line-light: #CCD6E0;       /* Control Line card outlines & search bar */
+  --line: rgba(223, 230, 237, 0.8); /* Soft Divider hairline */
+  --line-light: rgba(204, 214, 224, 0.9);
   --accent: #176B82;           /* Ocean Blue category labels & highlights */
   --accent-hover: #125669;
   --accent-active: #1C657A;    /* Active filter color */
-  --accent-light: #E5F1F5;     /* Selected background */
+  --accent-light: rgba(229, 241, 245, 0.8);
   --accent-gradient: linear-gradient(135deg, #176B82 0%, #2A8EA8 100%);
-  --badge-new-bg: #E7F3EB;     /* NEW badge background */
+  --badge-new-bg: rgba(231, 243, 235, 0.9);
   --badge-new-text: #286B45;   /* NEW badge text */
-  --badge-feat-bg: #FBF0DE;    /* FEATURED badge background */
+  --badge-feat-bg: rgba(251, 240, 222, 0.9);
   --badge-feat-text: #925B16;  /* FEATURED badge text */
-  --btn-hover: #F0F4F8;
-  --btn-pressed: #DCEAF0;
+  --btn-hover: rgba(240, 244, 248, 0.9);
+  --btn-pressed: rgba(220, 234, 240, 0.9);
   --disabled-text: #AAB4BF;
-  --disabled-bg: #E9EDF2;
+  --disabled-bg: rgba(233, 237, 242, 0.7);
   --focus-outline: #176B82;
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+  --glass-inset-glow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-border-hover: rgba(23, 107, 130, 0.35);
 }
 
 * {
@@ -68,6 +74,11 @@
 
 html, body {
   background-color: var(--bg);
+  background-image:
+    radial-gradient(at 10% 10%, rgba(114, 184, 206, 0.08) 0px, transparent 45%),
+    radial-gradient(at 90% 20%, rgba(24, 110, 180, 0.07) 0px, transparent 45%),
+    radial-gradient(at 50% 80%, rgba(114, 184, 206, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
@@ -105,6 +116,8 @@ button, input, select, textarea {
   padding: 20px 14px;
   border-right: 1px solid var(--line);
   background: var(--surface);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -265,9 +278,10 @@ button, input, select, textarea {
   position: sticky;
   top: 0;
   background: var(--surface);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-bottom: 1px solid var(--line);
   z-index: 40;
-  backdrop-filter: blur(12px);
 }
 
 .announcement-bar {
@@ -320,15 +334,18 @@ button, input, select, textarea {
   border-radius: 12px;
   border: 1px solid var(--line-light);
   background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ink);
   font-size: 13.5px;
   outline: none;
   transition: all 0.2s ease;
+  box-shadow: var(--glass-inset-glow);
 }
 
 .search-input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-light);
+  box-shadow: 0 0 0 3px var(--accent-light), var(--glass-inset-glow);
 }
 
 .search-kbd {
@@ -434,12 +451,15 @@ button, input, select, textarea {
   gap: 8px;
   font-size: 12px;
   font-weight: 600;
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 99px;
-  background: var(--accent-light);
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--accent);
   margin-bottom: 16px;
-  border: 1px solid rgba(59, 130, 246, 0.2);
+  border: 1px solid var(--line-light);
+  box-shadow: var(--glass-inset-glow);
 }
 
 .hero-sparkle {
@@ -482,9 +502,12 @@ button, input, select, textarea {
   font-weight: 600;
   padding: 6px 14px;
   border-radius: 99px;
-  background: var(--surface);
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line);
   color: var(--ink);
+  box-shadow: var(--glass-inset-glow);
 }
 
 .creator-pill {
@@ -517,20 +540,25 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: 99px;
   font-size: 13px;
   font-weight: 500;
-  background: var(--surface);
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line);
   color: var(--muted);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--glass-inset-glow);
 }
 
 .tab-chip:hover {
-  border-color: var(--line-light);
+  border-color: var(--accent);
   color: var(--ink);
+  background: var(--surface-hover);
+  transform: translateY(-1px);
 }
 
 .tab-chip.active {
@@ -538,6 +566,7 @@ button, input, select, textarea {
   color: var(--ink-active);
   border-color: var(--accent-active);
   font-weight: 600;
+  box-shadow: 0 4px 14px rgba(114, 184, 206, 0.3);
 }
 
 .chip-count {
@@ -581,7 +610,9 @@ button, input, select, textarea {
 }
 
 .sort-select {
-  background: var(--surface);
+  background: var(--surface-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -605,17 +636,20 @@ button, input, select, textarea {
   justify-content: space-between;
   padding: 20px;
   background: var(--surface-card);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
   border: 1px solid var(--line);
+  box-shadow: var(--glass-shadow), var(--glass-inset-glow);
   border-radius: var(--card-radius);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
   position: relative;
   min-height: 170px;
 }
 
 .card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px) scale(1.01);
   border-color: var(--accent);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.45), var(--glass-inset-glow);
   background: linear-gradient(180deg, var(--surface-card-hover) 0%, var(--accent-light) 100%);
 }
 
