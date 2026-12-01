@@ -1,51 +1,63 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* Design Shelf / Studio Graphite & Aged Brass Theme */
+/* Design Shelf / Midnight Slate & Glacier Blue Theme */
 :root, [data-theme="dark"] {
-  --bg: #121212;               /* Deep Matte Graphite */
-  --surface: #161616;          /* Stepped Graphite sidebar */
-  --surface-card: #191919;     /* Card Surface */
-  --surface-hover: #1F1F1F;     /* Elevated Hover */
-  --surface-card-hover: #1F1F1F;
-  --ink: #EFECE6;              /* Unbleached Cotton */
-  --ink-active: #121212;       /* Text on active pill */
-  --muted: #A39E93;            /* Warm Stone */
-  --muted-light: #6E6A63;      /* Muted Slate */
-  --line: #262626;             /* Subtle Hairline */
-  --line-light: #323232;       /* Control Border */
-  --accent: #C88A3B;           /* Aged Brass */
-  --accent-hover: #B3782E;
-  --accent-light: rgba(200, 138, 59, 0.14);
-  --accent-gradient: linear-gradient(135deg, #C88A3B 0%, #E2A657 100%);
-  --badge-new-bg: rgba(107, 148, 122, 0.14);
-  --badge-new-text: #7EB08F;
-  --badge-feat-bg: rgba(200, 138, 59, 0.14);
-  --badge-feat-text: #D99B4E;
+  --bg: #10151C;               /* Midnight Slate main canvas */
+  --surface: #161E28;          /* Deep Slate left sidebar */
+  --surface-card: #1C2632;     /* Card surface & search input */
+  --surface-hover: #242F3C;     /* Elevated Slate hover & utility buttons */
+  --surface-card-hover: #242F3C;
+  --ink: #F1F5F9;              /* Cloud White primary text */
+  --ink-active: #10151C;       /* Text inside active filter pill */
+  --muted: #A8B5C3;            /* Silver Mist secondary text & descriptions */
+  --muted-light: #788797;      /* Muted Blue Gray counts, tags, shortcuts */
+  --line: #293542;             /* Subtle Divider hairlines & sidebar borders */
+  --line-light: #354454;       /* Control Border card outlines & search bar */
+  --accent: #72B8CE;           /* Glacier Blue category labels & highlights */
+  --accent-hover: #5EA8BF;
+  --accent-active: #72B8CE;    /* Active filter color */
+  --accent-light: #193440;     /* Selected background */
+  --accent-gradient: linear-gradient(135deg, #72B8CE 0%, #90D5EB 100%);
+  --badge-new-bg: #1C3428;     /* NEW badge background */
+  --badge-new-text: #8BC9A3;   /* NEW badge text */
+  --badge-feat-bg: #3B2D1C;    /* FEATURED badge background */
+  --badge-feat-text: #E8B66E;  /* FEATURED badge text */
+  --btn-hover: #242F3C;
+  --btn-pressed: #304454;
+  --disabled-text: #566575;
+  --disabled-bg: #1A222C;
+  --focus-outline: #72B8CE;
   --sidebar-w: 260px;
   --navbar-h: 70px;
   --card-radius: 14px;
 }
 
 [data-theme="light"] {
-  --bg: #F6F4EF;               /* Studio Paper */
-  --surface: #F0EDE6;          /* Laid Paper sidebar */
-  --surface-card: #FFFFFF;     /* Card Sheet */
-  --surface-hover: #FCFBF8;    /* Paper Lift hover */
-  --surface-card-hover: #FCFBF8;
-  --ink: #1C1B18;              /* Carbon Ink */
-  --ink-active: #F6F4EF;       /* Text on active pill */
-  --muted: #5C574F;            /* Editorial Gray */
-  --muted-light: #857F75;      /* Muted Stone */
-  --line: #E3DFD5;             /* Rule Line */
-  --line-light: #D5D0C4;       /* Control Line */
-  --accent: #9A5B13;           /* Burnished Bronze */
-  --accent-hover: #804A0E;
-  --accent-light: rgba(154, 91, 19, 0.08);
-  --accent-gradient: linear-gradient(135deg, #9A5B13 0%, #B87322 100%);
-  --badge-new-bg: #E7F1EA;
-  --badge-new-text: #27633E;
-  --badge-feat-bg: #F9EFE0;
-  --badge-feat-text: #8F530E;
+  --bg: #F5F7FA;               /* Arctic Paper main canvas */
+  --surface: #EDF1F5;          /* Cool Mist left sidebar */
+  --surface-card: #FFFFFF;     /* Pure White cards & search input */
+  --surface-hover: #F8FAFC;    /* Paper Lift hover & utility buttons */
+  --surface-card-hover: #F8FAFC;
+  --ink: #18232F;              /* Carbon Slate primary text */
+  --ink-active: #FFFFFF;       /* Text inside active filter pill */
+  --muted: #536273;            /* Editorial Slate secondary text */
+  --muted-light: #8491A0;      /* Muted Steel counts, tags, shortcuts */
+  --line: #DFE6ED;             /* Soft Divider hairlines & sidebar borders */
+  --line-light: #CCD6E0;       /* Control Line card outlines & search bar */
+  --accent: #176B82;           /* Ocean Blue category labels & highlights */
+  --accent-hover: #125669;
+  --accent-active: #1C657A;    /* Active filter color */
+  --accent-light: #E5F1F5;     /* Selected background */
+  --accent-gradient: linear-gradient(135deg, #176B82 0%, #2A8EA8 100%);
+  --badge-new-bg: #E7F3EB;     /* NEW badge background */
+  --badge-new-text: #286B45;   /* NEW badge text */
+  --badge-feat-bg: #FBF0DE;    /* FEATURED badge background */
+  --badge-feat-text: #925B16;  /* FEATURED badge text */
+  --btn-hover: #F0F4F8;
+  --btn-pressed: #DCEAF0;
+  --disabled-text: #AAB4BF;
+  --disabled-bg: #E9EDF2;
+  --focus-outline: #176B82;
 }
 
 * {
@@ -522,9 +534,9 @@ button, input, select, textarea {
 }
 
 .tab-chip.active {
-  background: var(--ink);
+  background: var(--accent-active);
   color: var(--ink-active);
-  border-color: var(--ink);
+  border-color: var(--accent-active);
   font-weight: 600;
 }
 
