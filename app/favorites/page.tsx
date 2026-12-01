@@ -2,6 +2,7 @@
 
 import React from "react";
 import ResourceCard from "@/components/ResourceCard";
+import Footer from "@/components/Footer";
 import { useResourceContext } from "@/components/ResourceContext";
 import { Heart, SearchX } from "lucide-react";
 import Link from "next/link";
@@ -42,6 +43,9 @@ export default function FavoritesPage() {
           ))}
         </div>
       )}
+
+      <Footer />
     </>
   );
+}
 }

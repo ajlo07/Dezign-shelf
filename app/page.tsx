@@ -1,4 +1,5 @@
 import ResourceGrid from "@/components/ResourceGrid";
+import Footer from "@/components/Footer";
 import { Zap, Layers, RefreshCw } from "lucide-react";
 
 export default function HomePage() {
@@ -31,37 +32,14 @@ export default function HomePage() {
             <span>Daily Updates</span>
           </div>
           <div className="stat-pill creator-pill">
-            <span>
-              By{" "}
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="creator-link"
-              >
-                AK
-              </a>
-            </span>
+            <span>By Dezign Shelf</span>
           </div>
         </div>
       </header>
 
       <ResourceGrid />
 
-      <footer className="site-footer">
-        <p>
-          © {new Date().getFullYear()}{" "}
-          <a
-            href={linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="copyright-link"
-          >
-            AK
-          </a>
-          . All rights reserved.
-        </p>
-      </footer>
+      <Footer />
     </>
   );
 }

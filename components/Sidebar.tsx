@@ -50,7 +50,7 @@ const LINKEDIN_URL =
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const { resources, bookmarks, isSyncing } = useResourceContext();
+  const { resources, bookmarks } = useResourceContext();
 
   const getCategoryCount = (slug: string) => {
     return resources.filter((r) => r.category === slug).length;
@@ -133,28 +133,25 @@ export default function Sidebar() {
       </nav>
 
       <div className="sidebar-footer">
-        <div className="live-status-card">
-          <div className="live-status-header">
-            <span className="live-dot-pulse"></span>
-            <span className="live-status-title">
-              {isSyncing ? "Syncing Feed..." : "Live Auto-Update"}
-            </span>
-          </div>
-          <p className="live-status-desc">
-            Automatically scans &amp; syncs newly launched tools from web feeds.
-          </p>
+        <div className="sidebar-footer-links">
+          <Link href="/about" className="sidebar-legal-link">
+            About
+          </Link>
+          <span className="dot-sep">•</span>
+          <Link href="/contact" className="sidebar-legal-link">
+            Contact
+          </Link>
+          <span className="dot-sep">•</span>
+          <Link href="/privacy" className="sidebar-legal-link">
+            Privacy
+          </Link>
+          <span className="dot-sep">•</span>
+          <Link href="/terms" className="sidebar-legal-link">
+            Terms
+          </Link>
         </div>
-
         <div className="sidebar-copyright">
-          © {new Date().getFullYear()}{" "}
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="copyright-link"
-          >
-            AK
-          </a>
+          © {new Date().getFullYear()} Dezign Shelf
         </div>
       </div>
     </aside>

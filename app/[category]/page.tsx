@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import ResourceGrid from "@/components/ResourceGrid";
+import Footer from "@/components/Footer";
 import { categories, getCategory } from "@/data/categories";
 
 type Props = { params: { category: string } };
@@ -35,6 +36,8 @@ export default function CategoryPage({ params }: Props) {
       </header>
 
       <ResourceGrid categorySlug={category.slug} />
+
+      <Footer />
     </>
   );
 }
