@@ -18,10 +18,6 @@ export default function Footer() {
           <p className="footer-brand-desc">
             A free, handpicked directory of 1,500+ design resources, AI tools, fonts, mockups, and UI kits for designers and developers.
           </p>
-          <div className="footer-ads-notice">
-            <Sparkles size={13} className="text-accent" />
-            <span>Supported by unobtrusive ads to keep content 100% free.</span>
-          </div>
         </div>
 
         {/* Column 2: Quick Navigation */}
