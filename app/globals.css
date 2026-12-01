@@ -1,49 +1,49 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* Design Shelf / Obsidian & Sage Theme */
+/* Design Shelf / Charcoal & Warm Terracotta Theme */
 :root, [data-theme="dark"] {
-  --bg: #111211;
-  --surface: #181A18;
-  --surface-hover: #222522;
-  --surface-card: #181A18;
-  --surface-card-hover: #222522;
-  --ink: #ECEEEC;
-  --muted: #8B918B;
-  --muted-light: #5C635C;
-  --line: #2A2E2A;
-  --line-light: #353B35;
-  --accent: #7FB089;
-  --accent-hover: #699C73;
-  --accent-light: rgba(127, 176, 137, 0.12);
-  --accent-gradient: linear-gradient(135deg, #7FB089 0%, #A3C9AA 100%);
-  --badge-new-bg: rgba(127, 176, 137, 0.15);
-  --badge-new-text: #7FB089;
-  --badge-feat-bg: rgba(217, 155, 82, 0.14);
-  --badge-feat-text: #D99B52;
+  --bg: #141312;
+  --surface: #1C1A18;
+  --surface-hover: #272421;
+  --surface-card: #1C1A18;
+  --surface-card-hover: #272421;
+  --ink: #F3EFEA;
+  --muted: #9C948A;
+  --muted-light: #6B655E;
+  --line: #2E2A26;
+  --line-light: #3A3530;
+  --accent: #E86F52;
+  --accent-hover: #D45A3E;
+  --accent-light: rgba(232, 111, 82, 0.12);
+  --accent-gradient: linear-gradient(135deg, #E86F52 0%, #F59379 100%);
+  --badge-new-bg: rgba(92, 184, 138, 0.14);
+  --badge-new-text: #5CB88A;
+  --badge-feat-bg: rgba(229, 169, 60, 0.14);
+  --badge-feat-text: #E5A93C;
   --sidebar-w: 260px;
   --navbar-h: 70px;
   --card-radius: 14px;
 }
 
 [data-theme="light"] {
-  --bg: #F4F5F4;
+  --bg: #F7F5F0;
   --surface: #FFFFFF;
-  --surface-hover: #E7EAE7;
+  --surface-hover: #EDE9E0;
   --surface-card: #FFFFFF;
-  --surface-card-hover: #E7EAE7;
-  --ink: #141714;
-  --muted: #5C635C;
-  --muted-light: #8B918B;
-  --line: #DCDEDC;
-  --line-light: #C8CBC8;
-  --accent: #2E6F40;
-  --accent-hover: #235732;
-  --accent-light: rgba(46, 111, 64, 0.08);
-  --accent-gradient: linear-gradient(135deg, #2E6F40 0%, #469A5C 100%);
-  --badge-new-bg: #E3F1E6;
-  --badge-new-text: #2E6F40;
-  --badge-feat-bg: #FBF0DF;
-  --badge-feat-text: #945D14;
+  --surface-card-hover: #EDE9E0;
+  --ink: #181715;
+  --muted: #6B655E;
+  --muted-light: #9C948A;
+  --line: #E2DDD3;
+  --line-light: #D5CFC3;
+  --accent: #D95338;
+  --accent-hover: #C24228;
+  --accent-light: rgba(217, 83, 56, 0.08);
+  --accent-gradient: linear-gradient(135deg, #D95338 0%, #E8715B 100%);
+  --badge-new-bg: #E2F5EB;
+  --badge-new-text: #1E6F47;
+  --badge-feat-bg: #FDF3D7;
+  --badge-feat-text: #9A6700;
 }
 
 * {
