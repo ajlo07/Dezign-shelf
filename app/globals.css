@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* Design Shelf / Realistic Glass & Slate Theme (Linear / Vercel Style) */
+/* Design Shelf / Editorial Glass & Slate Theme (Dezign Heroes Style) */
 :root, [data-theme="dark"] {
   --bg: #0B0E14;                       /* Deep Obsidian Canvas */
   --surface: rgba(18, 24, 33, 0.75);   /* Translucent Glass Sidebar & Nav */
@@ -12,7 +12,7 @@
   --muted: #94A3B8;                    /* Slate Secondary Text */
   --muted-light: #64748B;              /* Muted Steel Tags & Counts */
   --line: rgba(255, 255, 255, 0.08);     /* Crisp Glass Border */
-  --line-light: rgba(255, 255, 255, 0.12); /* Subtle Control Border */
+  --line-light: rgba(255, 255, 255, 0.16);/* Subtle Control Border */
   --accent: #72B8CE;                   /* Glacier Blue Accent */
   --accent-hover: #5EA8BF;
   --accent-active: #72B8CE;            /* Active Filter Pill */
@@ -46,7 +46,7 @@
   --muted: #475569;                    /* Slate Secondary Text */
   --muted-light: #64748B;              /* Muted Steel Tags & Counts */
   --line: rgba(0, 0, 0, 0.08);         /* Soft Hairline Divider */
-  --line-light: rgba(0, 0, 0, 0.12);   /* Control Line Border */
+  --line-light: rgba(0, 0, 0, 0.14);   /* Control Line Border */
   --accent: #176B82;                   /* Ocean Blue Accent */
   --accent-hover: #125669;
   --accent-active: #1C657A;            /* Active Filter Pill */
@@ -639,7 +639,7 @@ button, input, select, textarea {
   }
 }
 
-/* Resource Card */
+/* Resource Card - Dezign Heroes Editorial Framing */
 .card {
   display: flex;
   flex-direction: column;
@@ -649,27 +649,17 @@ button, input, select, textarea {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--line);
-  box-shadow: var(--glass-shadow), var(--glass-inset-glow);
+  box-shadow: var(--glass-shadow);
   border-radius: var(--card-radius);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
   position: relative;
-  min-height: 170px;
+  min-height: 180px;
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  border-color: var(--glass-border-hover);
-  box-shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.3), var(--glass-inset-glow);
-  background: var(--surface-card-hover);
-}
-
-.card-featured {
-  border-color: var(--line);
-  background: var(--surface-card);
-}
-
-.card-featured:hover {
-  border-color: var(--glass-border-hover);
+  transform: translateY(-3px);
+  border-color: var(--line-light);
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.35);
   background: var(--surface-card-hover);
 }
 
@@ -687,10 +677,11 @@ button, input, select, textarea {
 }
 
 .favicon-box {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
-  background: var(--line);
+  background: var(--surface-hover);
+  border: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -716,7 +707,7 @@ button, input, select, textarea {
 }
 
 .badge {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 99px;
@@ -747,8 +738,8 @@ button, input, select, textarea {
 
 .card-actions {
   display: flex;
-  gap: 4px;
-  opacity: 0.75;
+  gap: 6px;
+  opacity: 0.85;
   transition: opacity 0.15s;
 }
 
@@ -757,26 +748,29 @@ button, input, select, textarea {
 }
 
 .action-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  border: none;
-  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-hover);
   color: var(--muted);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s ease;
 }
 
 .action-btn:hover {
-  background: var(--line);
-  color: var(--ink);
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
 }
 
 .action-btn.bookmarked {
   color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.12);
 }
 
 .icon-success {
@@ -801,13 +795,13 @@ button, input, select, textarea {
   font-size: 16px;
   font-weight: 700;
   color: var(--ink);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .card-ext-icon {
-  color: var(--muted);
-  opacity: 0.5;
-  transition: opacity 0.2s, transform 0.2s;
+  color: var(--muted-light);
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.2s, color 0.2s;
 }
 
 .card-main-link:hover .card-ext-icon {
@@ -819,8 +813,9 @@ button, input, select, textarea {
 .card-desc {
   font-size: 13.5px;
   color: var(--muted);
-  line-height: 1.45;
-  margin-bottom: 14px;
+  line-height: 1.5;
+  margin-top: 4px;
+  margin-bottom: 16px;
 
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -833,14 +828,14 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 
 .card-category-tag {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--accent);
 }
 
 .card-tags {
@@ -851,6 +846,10 @@ button, input, select, textarea {
 .card-tag {
   font-size: 11px;
   color: var(--muted-light);
+  background: var(--surface-hover);
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
 }
 
 /* Empty State */
