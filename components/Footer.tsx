@@ -40,13 +40,13 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/figma-plugins" className="footer-link">
-                Figma Plugins
+              <Link href="/figma" className="footer-link">
+                Figma Resources
               </Link>
             </li>
             <li>
-              <Link href="/3d-assets" className="footer-link">
-                3D Resources
+              <Link href="/mockups" className="footer-link">
+                3D &amp; Mockups
               </Link>
             </li>
           </ul>

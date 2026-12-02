@@ -26,22 +26,24 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
 
   const sourceItems = items || allResources;
 
+  // Active category is either prop categorySlug or selectedCategory state
+  const activeCategory = categorySlug || selectedCategory;
+
   const handleCategoryClick = (slug: string) => {
     setSelectedCategory(slug);
-    if (typeof window !== "undefined" && !categorySlug) {
-      const url = slug === "all" ? window.location.pathname : `${window.location.pathname}?category=${slug}`;
+    if (typeof window !== "undefined") {
+      const url = slug === "all" ? "/" : `/?category=${slug}`;
       window.history.replaceState(null, "", url);
     }
   };
 
-  // Filter and sort items dynamically
+  // Filter and sort items dynamically on every category / search / sort change
   const filteredItems = useMemo(() => {
     let result = sourceItems;
 
     // Filter by active category if not "all"
-    const activeCat = categorySlug || (selectedCategory !== "all" ? selectedCategory : null);
-    if (activeCat) {
-      const targetCat = activeCat.toLowerCase().trim();
+    if (activeCategory && activeCategory.toLowerCase().trim() !== "all") {
+      const targetCat = activeCategory.toLowerCase().trim();
       result = result.filter(
         (r) => r.category && r.category.toLowerCase().trim() === targetCat
       );
@@ -69,39 +71,37 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
     }
 
     return result;
-  }, [sourceItems, categorySlug, selectedCategory, searchQuery, sortBy]);
+  }, [sourceItems, activeCategory, searchQuery, sortBy]);
 
   return (
     <div className="resource-section">
-      {/* Category Pills horizontal bar for fast filtering if on home page */}
-      {!categorySlug && (
-        <div className="filter-tabs-container">
-          <div className="filter-tabs">
-            <button
-              className={`tab-chip ${selectedCategory.toLowerCase() === "all" ? "active" : ""}`}
-              onClick={() => handleCategoryClick("all")}
-            >
-              All Resources ({allResources.length})
-            </button>
-            {categories.map((cat) => {
-              const count = allResources.filter(
-                (r) => r.category && r.category.toLowerCase().trim() === cat.slug.toLowerCase().trim()
-              ).length;
-              const isSelected = selectedCategory.toLowerCase().trim() === cat.slug.toLowerCase().trim();
-              return (
-                <button
-                  key={cat.slug}
-                  className={`tab-chip ${isSelected ? "active" : ""}`}
-                  onClick={() => handleCategoryClick(cat.slug)}
-                >
-                  {cat.label}
-                  <span className="chip-count">{count}</span>
-                </button>
-              );
-            })}
-          </div>
+      {/* Category Pills horizontal bar for fast filtering across all pages */}
+      <div className="filter-tabs-container">
+        <div className="filter-tabs">
+          <button
+            className={`tab-chip ${activeCategory.toLowerCase().trim() === "all" ? "active" : ""}`}
+            onClick={() => handleCategoryClick("all")}
+          >
+            All Resources ({allResources.length})
+          </button>
+          {categories.map((cat) => {
+            const count = allResources.filter(
+              (r) => r.category && r.category.toLowerCase().trim() === cat.slug.toLowerCase().trim()
+            ).length;
+            const isSelected = activeCategory.toLowerCase().trim() === cat.slug.toLowerCase().trim();
+            return (
+              <button
+                key={cat.slug}
+                className={`tab-chip ${isSelected ? "active" : ""}`}
+                onClick={() => handleCategoryClick(cat.slug)}
+              >
+                {cat.label}
+                <span className="chip-count">{count}</span>
+              </button>
+            );
+          })}
         </div>
-      )}
+      </div>
 
       {/* Grid Sub-header with count & sort selector */}
       <div className="grid-sub-header">
@@ -142,10 +142,7 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
             className="btn btn-secondary"
             onClick={() => {
               setSearchQuery("");
-              setSelectedCategory("all");
-              if (typeof window !== "undefined") {
-                window.history.replaceState(null, "", window.location.pathname);
-              }
+              handleCategoryClick("all");
             }}
           >
             Clear Filters
