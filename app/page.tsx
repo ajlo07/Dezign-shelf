@@ -15,13 +15,13 @@ export default function HomePage() {
         </h1>
 
         <p className="hero-subtitle">
-          1,500+ handpicked design resources, AI tools, fonts & mockups. Updated daily.
+          Handpicked design resources, AI tools, fonts &amp; mockups. Updated daily.
         </p>
 
         <div className="hero-stats">
           <div className="stat-pill">
             <Zap size={14} />
-            <span>1,500+ Resources</span>
+            <span>Curated Directory</span>
           </div>
           <div className="stat-pill">
             <Layers size={14} />

@@ -7,7 +7,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Dezign Shelf — Top rated resources & tools for designers",
   description:
-    "1,500+ handpicked design resources, AI tools, motion templates, fonts, icons, color palettes, mockups & Figma kits. Live auto-updated daily.",
+    "Handpicked design resources, AI tools, motion templates, fonts, icons, color palettes, mockups & Figma kits. Live auto-updated daily.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

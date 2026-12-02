@@ -42,7 +42,7 @@ export default function AboutPage() {
       <div className="legal-card">
         <div className="legal-highlight-box">
           <strong>Our Mission:</strong> To eliminate the hassle of bookmarking scattered design tools
-          by maintaining a single, lightning-fast, and updated repository of 1,500+ design resources.
+          by maintaining a single, lightning-fast, and updated repository of curated design resources.
         </div>
 
         <section className="legal-section">
@@ -68,7 +68,7 @@ export default function AboutPage() {
           </h2>
           <ul>
             <li>
-              <strong>1,500+ Curated Resources:</strong> Handpicked tools vetted for utility, quality, and accessibility.
+              <strong>Curated Directory:</strong> Handpicked tools vetted for utility, quality, and accessibility.
             </li>
             <li>
               <strong>17 Specialized Categories:</strong> Ranging from Motion Templates, Figma Plugins, 3D Assets, AI Tools, and Icons.

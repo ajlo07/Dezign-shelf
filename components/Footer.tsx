@@ -16,7 +16,7 @@ export default function Footer() {
             <span className="footer-brand-name">Dezign Shelf</span>
           </Link>
           <p className="footer-brand-desc">
-            A free, handpicked directory of 1,500+ design resources, AI tools, fonts, mockups, and UI kits for designers and developers.
+            A free, handpicked directory of curated design resources, AI tools, fonts, mockups, and UI kits for designers and developers.
           </p>
         </div>
 

@@ -59,7 +59,7 @@ export default function PrivacyPage() {
           </p>
           <ul>
             <li>
-              <strong>No Mandatory Account Creation:</strong> You can access, search, and filter 1,500+ design tools without registering or providing personal identifiable information (PII).
+              <strong>No Mandatory Account Creation:</strong> You can access, search, and filter curated design tools without registering or providing personal identifiable information (PII).
             </li>
             <li>
               <strong>Local Browser Storage:</strong> Your saved bookmarks and light/dark theme choices are stored locally on your device via <code>localStorage</code> (keys: <code>ds_bookmarks</code> and <code>ds_theme</code>).
