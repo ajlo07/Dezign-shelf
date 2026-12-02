@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
+import SecurityGuard from "@/components/SecurityGuard";
 import { ResourceProvider } from "@/components/ResourceContext";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark">
       <body>
+        <SecurityGuard />
         <ResourceProvider>
           <div className="shell">
             <Sidebar />
