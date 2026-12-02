@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
+import { useRouter } from "next/navigation";
 import type { Resource } from "@/data/resources";
 import ResourceCard from "./ResourceCard";
 import { useResourceContext } from "./ResourceContext";
@@ -14,6 +15,7 @@ type Props = {
 };
 
 export default function ResourceGrid({ items, title, categorySlug }: Props) {
+  const router = useRouter();
   const {
     resources: allResources,
     searchQuery,
@@ -31,9 +33,10 @@ export default function ResourceGrid({ items, title, categorySlug }: Props) {
 
   const handleCategoryClick = (slug: string) => {
     setSelectedCategory(slug);
-    if (typeof window !== "undefined") {
-      const url = slug === "all" ? "/" : `/?category=${slug}`;
-      window.history.replaceState(null, "", url);
+    if (slug === "all") {
+      router.push("/");
+    } else {
+      router.push(`/${slug}`);
     }
   };
 
